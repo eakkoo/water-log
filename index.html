@@ -1,0 +1,193 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>บันทึกตัวอย่างน้ำ</title>
+<meta name="claude:search" content="แบบฟอร์มออนไลน์สำหรับบันทึกผลการเก็บตัวอย่างน้ำ กรอกลำดับ วัน เดือน ปี ค่าคลอรีน ความขุ่น และสถานที่จุดเก็บ แล้วบันทึกลงตารางที่ทุกคนที่เปิดหน้านี้เห็นพร้อมกัน ใช้ได้บนมือถือ">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap">
+<style>
+:root {
+  /* Layout: a narrow entry card on top, the shared log table below. */
+  --bg: #f4f8f9;
+  --surface: #ffffff;
+  --fg: #12262d;
+  --muted: #5a707a;
+  --line: #d5e2e6;
+  --accent: #0b7f95;
+  --accent-fg: #ffffff;
+  --accent-soft: #dff1f5;
+  --danger: #b3261e;
+  --ok: #1d7a46;
+  --font: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1a1f; --surface: #15262d; --fg: #e6f0f3; --muted: #93aab3; --line: #28404a;
+    --accent: #4cc3d9; --accent-fg: #06232a; --accent-soft: #173a45; --danger: #ff8a80; --ok: #6fd39a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1a1f; --surface: #15262d; --fg: #e6f0f3; --muted: #93aab3; --line: #28404a;
+  --accent: #4cc3d9; --accent-fg: #06232a; --accent-soft: #173a45; --danger: #ff8a80; --ok: #6fd39a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5;
+  padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-size: 1.6rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.f { display: flex; flex-direction: column; gap: 4px; min-width: 0; grid-column: span 2; }
+.f.s1 { grid-column: span 1; }
+label { font-size: .85rem; font-weight: 500; color: var(--muted); }
+label small { font-weight: 400; }
+input, select {
+  font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 9px 10px; width: 100%; min-width: 0;
+}
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+button.primary {
+  font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-fg);
+  border: 0; border-radius: 6px; padding: 10px 22px; cursor: pointer;
+}
+button.primary:disabled { opacity: .55; cursor: default; }
+#msg { font-size: .9rem; }
+#msg.ok { color: var(--ok); }
+#msg.err { color: var(--danger); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 10px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: .85rem; font-weight: 700; background: var(--accent-soft); }
+td.mo { text-align: left; }
+.del { font: inherit; font-size: .8rem; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.del.confirm { color: var(--danger); border-color: var(--danger); }
+.empty { color: var(--muted); text-align: center; padding: 28px 8px; }
+.count { color: var(--muted); font-size: .9rem; margin: 0 0 10px; }
+@media (max-width: 520px) {
+  .f, .f.s1 { grid-column: span 3; }
+  .f.seq, .f.loc { grid-column: span 6; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+  <header>
+    <h1>บันทึกข้อมูลการเก็บตัวอย่างน้ำ</h1>
+    <p class="sub">กรอกผลแต่ละครั้ง แล้วกด “บันทึก” ข้อมูลจะขึ้นในตารางด้านล่างให้ทุกคนที่เปิดหน้านี้เห็นทันที</p>
+  </header>
+
+  <section class="card" aria-labelledby="formh">
+    <form id="f" autocomplete="off">
+      <div class="f seq"><label for="seq">ลำดับ</label><input id="seq" type="number" min="1" step="1" required></div>
+      <div class="f s1"><label for="day">วัน</label><input id="day" type="number" min="1" max="31" step="1" required></div>
+      <div class="f"><label for="month">เดือน</label><select id="month" required></select></div>
+      <div class="f s1"><label for="year">ปี <small>(พ.ศ.)</small></label><input id="year" type="number" min="2500" max="2700" step="1" required></div>
+      <div class="f"><label for="cl">คลอรีน <small>(mg/L)</small></label><input id="cl" type="number" inputmode="decimal" min="0" step="any" required></div>
+      <div class="f"><label for="tu">ความขุ่น <small>(NTU)</small></label><input id="tu" type="number" inputmode="decimal" min="0" step="any" required></div>
+      <div class="f loc"><label for="loc">สถานที่จุดเก็บ</label><input id="loc" type="text" maxlength="120" required></div>
+      <div class="actions">
+        <button class="primary" id="save" type="submit">บันทึก</button>
+        <span id="msg" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <p class="count" id="count">กำลังโหลดข้อมูล…</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>ลำดับ</th><th>วัน</th><th>เดือน</th><th>ปี</th><th>คลอรีน</th><th>ความขุ่น</th><th>สถานที่จุดเก็บ</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>ยังไม่มีข้อมูล กรอกแบบฟอร์มด้านบนเพื่อบันทึกรายการแรก</div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+  var $ = function (id) { return document.getElementById(id); };
+  var monthSel = $("month");
+  MONTHS.forEach(function (m, i) {
+    var o = document.createElement("option"); o.value = String(i + 1); o.textContent = m; monthSel.appendChild(o);
+  });
+  var now = new Date();
+  $("day").value = now.getDate();
+  monthSel.value = String(now.getMonth() + 1);
+  $("year").value = now.getFullYear() + 543;
+  $("seq").value = 1;
+
+  var seqTouched = false;
+  $("seq").addEventListener("input", function () { seqTouched = true; });
+
+  var col = null, canWrite = true, docs = [];
+
+  function say(text, kind) { var m = $("msg"); m.textContent = text; m.className = kind || ""; }
+
+  function render() {
+    var tb = $("rows"); tb.textContent = "";
+    docs.forEach(function (d) {
+      var r = d.data(); var tr = document.createElement("tr");
+      function td(t, cls) { var c = document.createElement("td"); c.textContent = t; if (cls) c.className = cls; tr.appendChild(c); return c; }
+      td(r.seq); td(r.day); td(MONTHS[(r.month || 1) - 1] || r.month, "mo"); td(r.year); td(r.chlorine); td(r.turbidity); td(r.location || "", "mo");
+      var last = document.createElement("td");
+      if (canWrite) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "del"; b.textContent = "ลบ";
+        var armed = false;
+        b.addEventListener("click", function () {
+          if (!armed) { armed = true; b.textContent = "ยืนยันลบ"; b.classList.add("confirm"); setTimeout(function () { armed = false; b.textContent = "ลบ"; b.classList.remove("confirm"); }, 4000); return; }
+          b.disabled = true;
+          col.doc(d.id).delete().catch(function () { b.disabled = false; say("ลบไม่สำเร็จ ลองอีกครั้ง", "err"); });
+        });
+        last.appendChild(b);
+      }
+      tr.appendChild(last);
+      tb.appendChild(tr);
+    });
+    $("empty").hidden = docs.length > 0;
+    $("count").textContent = docs.length ? "บันทึกแล้ว " + docs.length + " รายการ" : "รายการทั้งหมด";
+    if (!seqTouched) {
+      var max = 0; docs.forEach(function (d) { var s = Number(d.data().seq) || 0; if (s > max) max = s; });
+      $("seq").value = max + 1;
+    }
+  }
+
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!col) { say("ยังบันทึกไม่ได้ ลองเปิดหน้านี้ใหม่อีกครั้ง", "err"); return; }
+    var rec = {
+      seq: Number($("seq").value), day: Number($("day").value), month: Number($("month").value), year: Number($("year").value),
+      chlorine: Number($("cl").value), turbidity: Number($("tu").value), location: $("loc").value.trim(), savedAt: Date.now()
+    };
+    var btn = $("save"); btn.disabled = true; say("กำลังบันทึก…");
+    col.add(rec).then(function () {
+      $("cl").value = ""; $("tu").value = ""; seqTouched = false;
+      say("บันทึกลำดับที่ " + rec.seq + " แล้ว", "ok");
+      $("cl").focus();
+    }).catch(function (err) {
+      if (err && err.code === "invalid_argument") { say("บัญชีนี้ดูข้อมูลได้อย่างเดียว ขอสิทธิ์แก้ไขจากเจ้าของไฟล์", "err"); }
+      else { say("บันทึกไม่สำเร็จ ลองอีกครั้ง", "err"); }
+    }).then(function () { btn.disabled = false; });
+  });
+
+  var c = window.claude;
+  if (!c || !c.use) { $("count").textContent = "เปิดหน้านี้ใน Claude เพื่อบันทึกข้อมูล"; $("empty").hidden = false; return; }
+  Promise.all([c.use("db"), c.use("user")]).then(function (res) {
+    var db = res[0], user = res[1];
+    if (!db) { $("count").textContent = "ต้องเข้าสู่ระบบเพื่อดูและบันทึกข้อมูล"; $("empty").hidden = false; $("save").disabled = true; return; }
+    if (user && user.can) { var w = user.can("data.write"); if (w === false) { canWrite = false; $("save").disabled = true; say("บัญชีนี้ดูข้อมูลได้อย่างเดียว", "err"); } }
+    col = db.collection("samples");
+    col.orderBy("seq", "asc").limit(1000).onSnapshot(function (snap) { docs = snap.docs; render(); },
+      function () { $("count").textContent = "โหลดข้อมูลไม่สำเร็จ ลองเปิดหน้านี้ใหม่"; });
+  });
+})();
+</script>
+
+</body></html>
