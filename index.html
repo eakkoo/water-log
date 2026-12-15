@@ -1,11 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บันทึกตัวอย่างน้ำ</title>
-<meta name="claude:search" content="แบบฟอร์มออนไลน์สำหรับบันทึกผลการเก็บตัวอย่างน้ำ กรอกลำดับ วัน เดือน ปี ค่าคลอรีน ความขุ่น และสถานที่จุดเก็บ แล้วบันทึกลงตารางที่ทุกคนที่เปิดหน้านี้เห็นพร้อมกัน ใช้ได้บนมือถือ">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap">
 <style>
 :root {
-  /* Layout: a narrow entry card on top, the shared log table below. */
   --bg: #f4f8f9;
   --surface: #ffffff;
   --fg: #12262d;
@@ -17,30 +18,26 @@
   --danger: #b3261e;
   --ok: #1d7a46;
   --font: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --bg: #0e1a1f; --surface: #15262d; --fg: #e6f0f3; --muted: #93aab3; --line: #28404a;
     --accent: #4cc3d9; --accent-fg: #06232a; --accent-soft: #173a45; --danger: #ff8a80; --ok: #6fd39a;
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #0e1a1f; --surface: #15262d; --fg: #e6f0f3; --muted: #93aab3; --line: #28404a;
-  --accent: #4cc3d9; --accent-fg: #06232a; --accent-soft: #173a45; --danger: #ff8a80; --ok: #6fd39a;
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
 body {
-  background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5;
-  padding-block: 24px 48px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5;
+  padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
 }
 main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
 h1 { font-size: 1.6rem; margin: 0; text-wrap: balance; }
 .sub { color: var(--muted); margin: 4px 0 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.note { background: var(--accent-soft); border-color: var(--accent-soft); font-size: .92rem; }
+.note.warn { background: none; border-color: var(--danger); color: var(--danger); }
 form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .f { display: flex; flex-direction: column; gap: 4px; min-width: 0; grid-column: span 2; }
 .f.s1 { grid-column: span 1; }
@@ -57,32 +54,44 @@ button.primary {
   border: 0; border-radius: 6px; padding: 10px 22px; cursor: pointer;
 }
 button.primary:disabled { opacity: .55; cursor: default; }
-#msg { font-size: .9rem; }
-#msg.ok { color: var(--ok); }
-#msg.err { color: var(--danger); }
+button.ghost { font: inherit; font-weight: 500; color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+button.ghost:disabled { opacity: .5; cursor: default; }
+.msg { font-size: .9rem; }
+.msg.ok { color: var(--ok); }
+.msg.err { color: var(--danger); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.bar .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.count { color: var(--muted); font-size: .9rem; margin: 0; }
 .tablewrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { padding: 9px 10px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th { font-size: .85rem; font-weight: 700; background: var(--accent-soft); }
-td.mo { text-align: left; }
+td.l { text-align: left; }
 .del { font: inherit; font-size: .8rem; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
 .del.confirm { color: var(--danger); border-color: var(--danger); }
 .empty { color: var(--muted); text-align: center; padding: 28px 8px; }
-.count { color: var(--muted); font-size: .9rem; margin: 0 0 10px; }
 @media (max-width: 520px) {
   .f, .f.s1 { grid-column: span 3; }
   .f.seq, .f.loc { grid-column: span 6; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-
+</head>
+<body>
 <main>
   <header>
     <h1>บันทึกข้อมูลการเก็บตัวอย่างน้ำ</h1>
-    <p class="sub">กรอกผลแต่ละครั้ง แล้วกด “บันทึก” ข้อมูลจะขึ้นในตารางด้านล่างให้ทุกคนที่เปิดหน้านี้เห็นทันที</p>
+    <p class="sub">กรอกผลแต่ละครั้ง แล้วกด “บันทึก” ส่งออกเป็น PDF หรือ CSV ได้</p>
   </header>
 
-  <section class="card" aria-labelledby="formh">
+  <section class="card note" id="note">
+    ข้อมูลถูกเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น และไม่ซิงก์กับเครื่องอื่น
+    ถ้าล้างข้อมูลเบราว์เซอร์ ข้อมูลจะหาย ควรกด “ส่งออก CSV” เก็บสำรองเป็นระยะ
+  </section>
+  <section class="card note warn" id="nostore" hidden>
+    เบราว์เซอร์นี้ไม่อนุญาตให้เก็บข้อมูล (อาจเปิดโหมดส่วนตัว) ข้อมูลจะอยู่ถึงแค่ปิดหน้านี้ ควรส่งออก CSV ก่อนปิด
+  </section>
+
+  <section class="card">
     <form id="f" autocomplete="off">
       <div class="f seq"><label for="seq">ลำดับ</label><input id="seq" type="number" min="1" step="1" required></div>
       <div class="f s1"><label for="day">วัน</label><input id="day" type="number" min="1" max="31" step="1" required></div>
@@ -91,15 +100,18 @@ td.mo { text-align: left; }
       <div class="f"><label for="cl">คลอรีน <small>(mg/L)</small></label><input id="cl" type="number" inputmode="decimal" min="0" step="any" required></div>
       <div class="f"><label for="tu">ความขุ่น <small>(NTU)</small></label><input id="tu" type="number" inputmode="decimal" min="0" step="any" required></div>
       <div class="f loc"><label for="loc">สถานที่จุดเก็บ</label><input id="loc" type="text" maxlength="120" required></div>
-      <div class="actions">
-        <button class="primary" id="save" type="submit">บันทึก</button>
-        <span id="msg" role="status"></span>
-      </div>
+      <div class="actions"><button class="primary" id="save" type="submit">บันทึก</button><span class="msg" id="msg" role="status"></span></div>
     </form>
   </section>
 
   <section class="card">
-    <p class="count" id="count">กำลังโหลดข้อมูล…</p>
+    <div class="bar">
+      <p class="count" id="count">รายการทั้งหมด</p>
+      <div class="btns">
+        <button class="ghost" id="csv" type="button" disabled>ส่งออก CSV</button>
+        <button class="ghost" id="pdf" type="button" disabled>ส่งออก PDF</button>
+      </div>
+    </div>
     <div class="tablewrap">
       <table>
         <thead><tr><th>ลำดับ</th><th>วัน</th><th>เดือน</th><th>ปี</th><th>คลอรีน</th><th>ความขุ่น</th><th>สถานที่จุดเก็บ</th><th></th></tr></thead>
@@ -112,8 +124,11 @@ td.mo { text-align: left; }
 
 <script>
 (function () {
+  var KEY = "water_sampling_log_v1";
   var MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
   var $ = function (id) { return document.getElementById(id); };
+  var docs = [], seqTouched = false, canStore = true;
+
   var monthSel = $("month");
   MONTHS.forEach(function (m, i) {
     var o = document.createElement("option"); o.value = String(i + 1); o.textContent = m; monthSel.appendChild(o);
@@ -123,71 +138,194 @@ td.mo { text-align: left; }
   monthSel.value = String(now.getMonth() + 1);
   $("year").value = now.getFullYear() + 543;
   $("seq").value = 1;
-
-  var seqTouched = false;
   $("seq").addEventListener("input", function () { seqTouched = true; });
 
-  var col = null, canWrite = true, docs = [];
+  function say(text, kind) { var m = $("msg"); m.textContent = text; m.className = "msg" + (kind ? " " + kind : ""); }
 
-  function say(text, kind) { var m = $("msg"); m.textContent = text; m.className = kind || ""; }
+  function readStore() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var v = raw ? JSON.parse(raw) : [];
+      return Array.isArray(v) ? v : [];
+    } catch (e) { canStore = false; return []; }
+  }
+  function writeStore() {
+    try { localStorage.setItem(KEY, JSON.stringify(docs)); return true; }
+    catch (e) { canStore = false; $("nostore").hidden = false; return false; }
+  }
 
   function render() {
     var tb = $("rows"); tb.textContent = "";
-    docs.forEach(function (d) {
-      var r = d.data(); var tr = document.createElement("tr");
-      function td(t, cls) { var c = document.createElement("td"); c.textContent = t; if (cls) c.className = cls; tr.appendChild(c); return c; }
-      td(r.seq); td(r.day); td(MONTHS[(r.month || 1) - 1] || r.month, "mo"); td(r.year); td(r.chlorine); td(r.turbidity); td(r.location || "", "mo");
+    docs.forEach(function (r) {
+      var tr = document.createElement("tr");
+      function td(t, cls) { var c = document.createElement("td"); c.textContent = t == null ? "" : t; if (cls) c.className = cls; tr.appendChild(c); }
+      td(r.seq); td(r.day); td(MONTHS[(Number(r.month) || 1) - 1] || r.month, "l"); td(r.year); td(r.chlorine); td(r.turbidity); td(r.location, "l");
       var last = document.createElement("td");
-      if (canWrite) {
-        var b = document.createElement("button"); b.type = "button"; b.className = "del"; b.textContent = "ลบ";
-        var armed = false;
-        b.addEventListener("click", function () {
-          if (!armed) { armed = true; b.textContent = "ยืนยันลบ"; b.classList.add("confirm"); setTimeout(function () { armed = false; b.textContent = "ลบ"; b.classList.remove("confirm"); }, 4000); return; }
-          b.disabled = true;
-          col.doc(d.id).delete().catch(function () { b.disabled = false; say("ลบไม่สำเร็จ ลองอีกครั้ง", "err"); });
-        });
-        last.appendChild(b);
-      }
-      tr.appendChild(last);
+      var b = document.createElement("button"); b.type = "button"; b.className = "del"; b.textContent = "ลบ";
+      var armed = false;
+      b.addEventListener("click", function () {
+        if (!armed) {
+          armed = true; b.textContent = "ยืนยันลบ"; b.classList.add("confirm");
+          setTimeout(function () { armed = false; b.textContent = "ลบ"; b.classList.remove("confirm"); }, 4000);
+          return;
+        }
+        docs = docs.filter(function (d) { return d.id !== r.id; });
+        writeStore(); render();
+      });
+      last.appendChild(b); tr.appendChild(last);
       tb.appendChild(tr);
     });
     $("empty").hidden = docs.length > 0;
+    $("pdf").disabled = docs.length === 0;
+    $("csv").disabled = docs.length === 0;
     $("count").textContent = docs.length ? "บันทึกแล้ว " + docs.length + " รายการ" : "รายการทั้งหมด";
     if (!seqTouched) {
-      var max = 0; docs.forEach(function (d) { var s = Number(d.data().seq) || 0; if (s > max) max = s; });
+      var max = 0; docs.forEach(function (r) { var s = Number(r.seq) || 0; if (s > max) max = s; });
       $("seq").value = max + 1;
     }
   }
 
   $("f").addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!col) { say("ยังบันทึกไม่ได้ ลองเปิดหน้านี้ใหม่อีกครั้ง", "err"); return; }
     var rec = {
+      id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7),
       seq: Number($("seq").value), day: Number($("day").value), month: Number($("month").value), year: Number($("year").value),
-      chlorine: Number($("cl").value), turbidity: Number($("tu").value), location: $("loc").value.trim(), savedAt: Date.now()
+      chlorine: Number($("cl").value), turbidity: Number($("tu").value), location: $("loc").value.trim()
     };
-    var btn = $("save"); btn.disabled = true; say("กำลังบันทึก…");
-    col.add(rec).then(function () {
-      $("cl").value = ""; $("tu").value = ""; seqTouched = false;
-      say("บันทึกลำดับที่ " + rec.seq + " แล้ว", "ok");
-      $("cl").focus();
-    }).catch(function (err) {
-      if (err && err.code === "invalid_argument") { say("บัญชีนี้ดูข้อมูลได้อย่างเดียว ขอสิทธิ์แก้ไขจากเจ้าของไฟล์", "err"); }
-      else { say("บันทึกไม่สำเร็จ ลองอีกครั้ง", "err"); }
-    }).then(function () { btn.disabled = false; });
+    docs.push(rec);
+    docs.sort(function (a, b) { return (Number(a.seq) || 0) - (Number(b.seq) || 0); });
+    var ok = writeStore();
+    $("cl").value = ""; $("tu").value = ""; seqTouched = false;
+    render();
+    say(ok ? "บันทึกลำดับที่ " + rec.seq + " แล้ว" : "บันทึกลำดับที่ " + rec.seq + " แล้ว (เฉพาะหน้านี้ ยังไม่ได้เก็บถาวร)", ok ? "ok" : "err");
+    $("cl").focus();
   });
 
-  var c = window.claude;
-  if (!c || !c.use) { $("count").textContent = "เปิดหน้านี้ใน Claude เพื่อบันทึกข้อมูล"; $("empty").hidden = false; return; }
-  Promise.all([c.use("db"), c.use("user")]).then(function (res) {
-    var db = res[0], user = res[1];
-    if (!db) { $("count").textContent = "ต้องเข้าสู่ระบบเพื่อดูและบันทึกข้อมูล"; $("empty").hidden = false; $("save").disabled = true; return; }
-    if (user && user.can) { var w = user.can("data.write"); if (w === false) { canWrite = false; $("save").disabled = true; say("บัญชีนี้ดูข้อมูลได้อย่างเดียว", "err"); } }
-    col = db.collection("samples");
-    col.orderBy("seq", "asc").limit(1000).onSnapshot(function (snap) { docs = snap.docs; render(); },
-      function () { $("count").textContent = "โหลดข้อมูลไม่สำเร็จ ลองเปิดหน้านี้ใหม่"; });
+  function download(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  }
+
+  /* ---------- ส่งออก CSV ---------- */
+  $("csv").addEventListener("click", function () {
+    function q(v) {
+      var s = String(v == null ? "" : v);
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    var lines = [["ลำดับ", "วัน", "เดือน", "ปี", "คลอรีน (mg/L)", "ความขุ่น (NTU)", "สถานที่จุดเก็บ"].map(q).join(",")];
+    docs.forEach(function (r) {
+      lines.push([r.seq, r.day, r.month, r.year, r.chlorine, r.turbidity, r.location].map(q).join(","));
+    });
+    download(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), "บันทึกตัวอย่างน้ำ.csv");
+    say("ส่งออก CSV แล้ว", "ok");
   });
+
+  /* ---------- ส่งออก PDF ---------- */
+  var FF = '"Sarabun", "Noto Sans Thai", sans-serif';
+
+  function drawPages() {
+    var W = 1684, H = 1190, M = 60, TW = W - 2 * M, ROW = 46, HEAD = 50;
+    var cols = [["ลำดับ", 100, "c"], ["วัน", 90, "c"], ["เดือน", 200, "l"], ["ปี", 110, "c"],
+      ["คลอรีน (mg/L)", 190, "c"], ["ความขุ่น (NTU)", 190, "c"], ["สถานที่จุดเก็บ", 684, "l"]];
+    var rows = docs.slice(), pages = [], i = 0;
+    while (i < rows.length) {
+      var top = pages.length === 0 ? 140 : M;
+      var cap = Math.max(1, Math.floor((H - top - HEAD - 70) / ROW));
+      pages.push(rows.slice(i, i + cap)); i += cap;
+    }
+    var today = new Date().toLocaleDateString("th-TH", { year: "numeric", month: "long", day: "numeric" });
+    return Promise.all(pages.map(function (pr, pi) {
+      var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var x = cv.getContext("2d");
+      x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H); x.textBaseline = "middle";
+      var y = M;
+      if (pi === 0) {
+        x.textAlign = "left"; x.fillStyle = "#12262d"; x.font = "700 40px " + FF;
+        x.fillText("บันทึกข้อมูลการเก็บตัวอย่างน้ำ", M, M + 24);
+        x.fillStyle = "#5a707a"; x.font = "400 24px " + FF;
+        x.fillText("พิมพ์เมื่อ " + today + "  ·  " + rows.length + " รายการ", M, M + 72);
+        y = 140;
+      }
+      function cell(txt, ci, yy, bold) {
+        var cx = M; for (var k = 0; k < ci; k++) cx += cols[k][1];
+        var w = cols[ci][1], s = String(txt == null ? "" : txt);
+        x.font = (bold ? "700 " : "400 ") + "26px " + FF;
+        while (x.measureText(s).width > w - 28 && s.length > 1) s = s.slice(0, -2) + "…";
+        if (cols[ci][2] === "c") { x.textAlign = "center"; x.fillText(s, cx + w / 2, yy); }
+        else { x.textAlign = "left"; x.fillText(s, cx + 14, yy); }
+      }
+      x.fillStyle = "#dff1f5"; x.fillRect(M, y, TW, HEAD);
+      x.fillStyle = "#12262d";
+      cols.forEach(function (c, ci) { cell(c[0], ci, y + HEAD / 2, true); });
+      y += HEAD;
+      pr.forEach(function (r) {
+        var vals = [r.seq, r.day, MONTHS[(Number(r.month) || 1) - 1] || r.month, r.year, r.chlorine, r.turbidity, r.location];
+        x.fillStyle = "#12262d";
+        vals.forEach(function (v, ci) { cell(v, ci, y + ROW / 2, false); });
+        y += ROW;
+        x.strokeStyle = "#cfd9dc"; x.lineWidth = 1;
+        x.beginPath(); x.moveTo(M, y); x.lineTo(M + TW, y); x.stroke();
+      });
+      x.fillStyle = "#5a707a"; x.font = "400 22px " + FF; x.textAlign = "right";
+      x.fillText("หน้า " + (pi + 1) + "/" + pages.length, W - M, H - 40);
+      return new Promise(function (res, rej) {
+        cv.toBlob(function (b) {
+          if (!b) { rej(new Error("toBlob")); return; }
+          b.arrayBuffer().then(function (buf) { res({ data: new Uint8Array(buf), w: W, h: H }); }, rej);
+        }, "image/jpeg", 0.92);
+      });
+    }));
+  }
+
+  function makePdf(imgs) {
+    var enc = new TextEncoder(), chunks = [], offs = [], len = 0;
+    function push(v) { if (typeof v === "string") v = enc.encode(v); chunks.push(v); len += v.length; }
+    function obj(n, head, stream) {
+      offs[n] = len; push(n + " 0 obj\n" + head + (stream ? "\nstream\n" : "\n"));
+      if (stream) { push(stream); push("\nendstream\n"); }
+      push("endobj\n");
+    }
+    var PW = 842, PH = 595, n = imgs.length, kids = [];
+    push("%PDF-1.4\n");
+    for (var i = 0; i < n; i++) kids.push((3 + i * 3) + " 0 R");
+    obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    obj(2, "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>");
+    imgs.forEach(function (im, i) {
+      var p = 3 + i * 3, c = p + 1, g = p + 2;
+      var content = "q " + PW + " 0 0 " + PH + " 0 0 cm /Im0 Do Q";
+      obj(p, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "] /Resources << /XObject << /Im0 " + g + " 0 R >> >> /Contents " + c + " 0 R >>");
+      obj(c, "<< /Length " + content.length + " >>", content);
+      obj(g, "<< /Type /XObject /Subtype /Image /Width " + im.w + " /Height " + im.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + im.data.length + " >>", im.data);
+    });
+    var total = 3 + n * 3, xref = len;
+    var t = "xref\n0 " + total + "\n0000000000 65535 f \n";
+    for (var k = 1; k < total; k++) t += ("0000000000" + offs[k]).slice(-10) + " 00000 n \n";
+    t += "trailer\n<< /Size " + total + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+    push(t);
+    return new Blob(chunks, { type: "application/pdf" });
+  }
+
+  $("pdf").addEventListener("click", function () {
+    if (!docs.length) return;
+    var b = $("pdf"); b.disabled = true; say("กำลังสร้าง PDF…");
+    var fonts = document.fonts && document.fonts.load
+      ? Promise.all([document.fonts.load("400 24px Sarabun"), document.fonts.load("700 24px Sarabun")]) : Promise.resolve();
+    fonts.catch(function () {}).then(drawPages).then(function (imgs) {
+      download(makePdf(imgs), "บันทึกตัวอย่างน้ำ.pdf");
+      say("ส่งออก PDF แล้ว", "ok");
+    }).catch(function () { say("ส่งออก PDF ไม่สำเร็จ ลองอีกครั้ง", "err"); })
+      .then(function () { b.disabled = docs.length === 0; });
+  });
+
+  /* ---------- เริ่มทำงาน ---------- */
+  docs = readStore();
+  docs.sort(function (a, b) { return (Number(a.seq) || 0) - (Number(b.seq) || 0); });
+  if (!canStore) $("nostore").hidden = false;
+  render();
 })();
 </script>
-
-</body></html>
+</body>
+</html>
